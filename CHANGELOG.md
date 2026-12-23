@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-23
 
 Documentation only, no code change in the package.
 
@@ -12,8 +12,7 @@ Documentation only, no code change in the package.
   stacked on phones), network fee shown next to each crypto, crypto amounts without useless zeros.
 - Test secret keys (`sk_test_…`) work from any IP address; the IP allowlist applies to live keys.
 
-## 0.1.0 (unreleased)
-
+## 0.1.0 — 2026-12-23
 First version.
 
 - Service provider (auto-discovered), publishable `config/kemypay.php`, keys from the environment.
