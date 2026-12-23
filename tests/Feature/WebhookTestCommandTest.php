@@ -63,6 +63,25 @@ final class WebhookTestCommandTest extends TestCase
         self::assertSame(2, $count);
     }
 
+    public function testAmountAndCurrencyOfTheSession(): void
+    {
+        $session = null;
+        Event::listen('kemypay.payment_session.completed', function (WebhookReceived $w) use (&$session): void {
+            $session = $w->paymentSession();
+        });
+
+        $this->artisan('kemypay:webhook-test', ['--amount' => '5000', '--currency' => 'xaf'])->assertSuccessful();
+
+        self::assertSame('5000', $session?->amount);
+        self::assertSame('XAF', $session?->currency);
+    }
+
+    public function testRefusesABadAmountOrAnAmountOnAnotherFamily(): void
+    {
+        $this->artisan('kemypay:webhook-test', ['--amount' => '9,00'])->expectsOutputToContain('decimal string')->assertExitCode(2);
+        $this->artisan('kemypay:webhook-test', ['type' => 'crypto.payment.paid', '--amount' => '9.00'])->expectsOutputToContain('payment_session')->assertExitCode(2);
+    }
+
     public function testListsTheTypes(): void
     {
         $this->artisan('kemypay:webhook-test', ['--list' => true])

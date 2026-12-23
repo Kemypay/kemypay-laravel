@@ -19,6 +19,8 @@ final class WebhookTestCommand extends Command
     protected $signature = 'kemypay:webhook-test
         {type=payment_session.completed : The event type, for example crypto.payment.paid or mobile_money.collection.completed}
         {--reference= : Your order reference to put in the sample (reference of the session or the mobile money payment, order_id of the crypto payment)}
+        {--amount= : Amount of the payment session in the sample, as a decimal string (payment_session.* only, default 49.00)}
+        {--currency= : Currency of the payment session in the sample (payment_session.* only, default USD)}
         {--path= : The webhook path, if you declared your own route (default: kemypay.webhook.path)}
         {--list : List the event types this command can send}';
 
@@ -35,8 +37,20 @@ final class WebhookTestCommand extends Command
         }
 
         $type = (string) $this->argument('type');
-        $reference = $this->option('reference');
-        $event = SampleEvents::make($type, is_string($reference) && $reference !== '' ? $reference : null);
+        $reference = $this->stringOption('reference');
+        $amount = $this->stringOption('amount');
+        $currency = $this->stringOption('currency');
+        if ($amount !== null && preg_match('/^\d+(\.\d+)?$/', $amount) !== 1) {
+            $this->error('--amount must be a decimal string, for example 9.00 or 5000.');
+
+            return self::INVALID;
+        }
+        if (($amount !== null || $currency !== null) && !str_starts_with($type, 'payment_session.')) {
+            $this->error('--amount and --currency apply to payment_session.* events only.');
+
+            return self::INVALID;
+        }
+        $event = SampleEvents::make($type, $reference, [], null, $amount, $currency !== null ? strtoupper($currency) : null);
         if ($event === null) {
             $this->error(sprintf('No sample for "%s". Run "php artisan kemypay:webhook-test --list" for the types this command can send.', $type));
 
@@ -57,8 +71,8 @@ final class WebhookTestCommand extends Command
             return self::FAILURE;
         }
 
-        $path = $this->option('path');
-        $path = '/' . ltrim(is_string($path) && $path !== '' ? $path : (string) config('kemypay.webhook.path', 'kemypay/webhook'), '/');
+        $path = $this->stringOption('path');
+        $path = '/' . ltrim($path ?? (string) config('kemypay.webhook.path', 'kemypay/webhook'), '/');
         $payload = (string) json_encode($event, JSON_UNESCAPED_SLASHES);
 
         $request = Request::create($path, 'POST', [], [], [], [
@@ -87,5 +101,12 @@ final class WebhookTestCommand extends Command
         });
 
         return self::FAILURE;
+    }
+
+    private function stringOption(string $name): ?string
+    {
+        $value = $this->option($name);
+
+        return is_string($value) && trim($value) !== '' ? trim($value) : null;
     }
 }

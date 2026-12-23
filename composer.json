@@ -40,7 +40,10 @@
         "psr-4": { "KemyPay\\Laravel\\": "src/" }
     },
     "autoload-dev": {
-        "psr-4": { "KemyPay\\Laravel\\Tests\\": "tests/" }
+        "psr-4": {
+            "KemyPay\\Laravel\\Tests\\": "tests/",
+            "App\\": "examples/shop/app/"
+        }
     },
     "extra": {
         "laravel": {

@@ -42,13 +42,15 @@ final class SampleEvents
 
     /**
      * @param array<string, string> $metadata metadata (session and mobile money) to put in the sample
+     * @param string|null           $amount   amount of the payment session (a decimal string), session events only
+     * @param string|null           $currency currency of the payment session, session events only
      *
      * @return array<string, mixed>|null null for a type without a sample
      */
-    public static function make(string $type, ?string $reference = null, array $metadata = [], ?int $now = null): ?array
+    public static function make(string $type, ?string $reference = null, array $metadata = [], ?int $now = null, ?string $amount = null, ?string $currency = null): ?array
     {
         $data = match (true) {
-            isset(self::SESSION_TYPES[$type]) => self::session(self::SESSION_TYPES[$type], $reference, $metadata),
+            isset(self::SESSION_TYPES[$type]) => self::session(self::SESSION_TYPES[$type], $reference, $metadata, $amount, $currency),
             str_starts_with($type, 'crypto.payment.') && in_array(substr($type, 15), self::CRYPTO_STATUSES, true) => self::cryptoPayment(substr($type, 15), $reference),
             isset(self::COLLECTION_TYPES[$type]) => self::collection(self::COLLECTION_TYPES[$type], $reference, $metadata),
             default => null,
@@ -71,7 +73,7 @@ final class SampleEvents
      *
      * @return array<string, mixed>
      */
-    private static function session(string $status, ?string $reference, array $metadata): array
+    private static function session(string $status, ?string $reference, array $metadata, ?string $amount, ?string $currency): array
     {
         $completed = $status === 'completed';
 
@@ -79,8 +81,8 @@ final class SampleEvents
             'id' => '6f1c0c3e-8f0a-4a57-9a0e-1f4c3b2a9d10',
             'object' => 'payment_session',
             'status' => $status,
-            'amount' => '49.00',
-            'currency' => 'USD',
+            'amount' => $amount ?? '49.00',
+            'currency' => $currency ?? 'USD',
             'description' => 'Order #1042',
             'methods' => ['crypto', 'mobile_money'],
             'service_code' => null,
