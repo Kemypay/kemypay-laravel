@@ -1,21 +1,25 @@
-<!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Order {{ $order->reference }}</title>
-    <style>body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }</style>
-</head>
-<body>
-    <h1>Order {{ $order->reference }}</h1>
-    <p id="state">
-        @switch($order->status)
-            @case('paid') Payment received ({{ $order->payment_method === 'crypto' ? 'crypto' : 'mobile money' }}). Thank you! @break
-            @case('expired') This payment expired. <a href="{{ route('shop') }}">Start again</a>. @break
-            @case('cancelled') This payment was cancelled. <a href="{{ route('shop') }}">Start again</a>. @break
-            @default Waiting for the payment confirmation…
-        @endswitch
-    </p>
+@extends('layouts.shop')
+
+@section('title', 'Order ' . $order->reference)
+
+@section('content')
+    <main class="panel thanks">
+        @if ($order->status === 'paid')
+            <div class="check" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 20 20" fill="currentColor"><path d="M8.1 13.4 4.7 10l-1.2 1.2 4.6 4.6 9-9-1.2-1.2z"/></svg>
+            </div>
+        @endif
+        <h1>{{ $order->status === 'paid' ? 'Thank you!' : 'Your order' }}</h1>
+        <p>Order <code>{{ $order->reference }}</code></p>
+        <p id="state" @class(['paid' => $order->status === 'paid'])>
+            @switch($order->status)
+                @case('paid') Payment received ({{ $order->payment_method === 'crypto' ? 'crypto' : 'mobile money' }}). Thank you! @break
+                @case('expired') This payment expired. <a href="{{ route('shop') }}">Start again</a>. @break
+                @case('cancelled') This payment was cancelled. <a href="{{ route('shop') }}">Start again</a>. @break
+                @default Waiting for the payment confirmation…
+            @endswitch
+        </p>
+    </main>
 
     @if ($order->status === 'pending')
         <script>
@@ -27,5 +31,4 @@
             }, 3000);
         </script>
     @endif
-</body>
-</html>
+@endsection

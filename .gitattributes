@@ -4,3 +4,4 @@
 /.gitignore         export-ignore
 /phpunit.xml.dist   export-ignore
 /OPEN_QUESTIONS.md  export-ignore
+/docs               export-ignore

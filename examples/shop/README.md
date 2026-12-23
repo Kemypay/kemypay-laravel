@@ -9,6 +9,12 @@ A one-product shop that shows the full KemyPay integration in Laravel, with `kem
 3. **Webhook listener**: `payment_session.completed` marks the order paid, once, after checking the amount and the
    mode. The thank-you page also reads the session with the API, in case the webhook is late.
 
+<p align="center"><img src="../../docs/screenshots/example-crypto.png" alt="Acme Shop: crypto payment with exact amount, address and QR code" width="720"></p>
+<p align="center"><sub>Crypto first: the customer picks a network and a crypto, and gets the exact amount, the address and a QR code.</sub></p>
+
+<p align="center"><img src="../../docs/screenshots/example-mobile-money.png" alt="Acme Shop: mobile money with country, operator and phone number" width="720"></p>
+<p align="center"><sub>Mobile money (here in XAF): country, operator, phone number, approval on the phone.</sub></p>
+
 This folder holds only the application code (no Laravel skeleton). Every file is exercised by the test suite of the
 package (`tests/Feature/ExampleShopTest.php`), with a fake API.
 
@@ -20,6 +26,7 @@ examples/shop
 ├── app/Providers/AppServiceProvider.php          Event::listen('kemypay.payment_session.completed', …)
 ├── database/migrations/…_create_orders_table.php
 ├── resources/views/checkout.blade.php            @kemypayJs, crypto first, then mobile money
+├── resources/views/layouts/shop.blade.php        page layout and styles (plain CSS)
 ├── resources/views/thanks.blade.php
 ├── routes/web.php
 └── .env.example

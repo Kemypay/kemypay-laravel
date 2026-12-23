@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Documentation only, no code change in the package.
+
+- README: what you can collect (crypto networks and cryptos first, then mobile money countries and operators), a
+  section on the shop example with real screenshots, "Test mode" and "Going live" sections.
+- Screenshots in `docs/screenshots/` (excluded from the Composer package): the example shop (crypto, mobile money,
+  phone, thank-you page) and the KemyPay hosted page (choice, crypto, mobile money).
+- Shop example: a cleaner page (shared layout `layouts/shop.blade.php`, product on the left, checkout on the right,
+  stacked on phones), network fee shown next to each crypto, crypto amounts without useless zeros.
+- Test secret keys (`sk_test_…`) work from any IP address; the IP allowlist applies to live keys.
+
 ## 0.1.0 (unreleased)
 
 First version.
