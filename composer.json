@@ -3,14 +3,31 @@
     "description": "Official Laravel package for KemyPay: accept crypto payments worldwide and mobile money, with verified webhooks dispatched as Laravel events.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["kemypay", "laravel", "payments", "crypto", "usdt", "usdc", "stablecoin", "mobile money", "checkout", "webhooks"],
+    "keywords": [
+        "kemypay",
+        "laravel",
+        "payments",
+        "crypto",
+        "usdt",
+        "usdc",
+        "stablecoin",
+        "mobile money",
+        "checkout",
+        "webhooks"
+    ],
     "homepage": "https://kemypay.com",
     "support": {
         "email": "hi@kemypay.com",
-        "docs": "https://docs.kemypay.com"
+        "docs": "https://docs.kemypay.com",
+        "issues": "https://github.com/Kemypay/kemypay-laravel/issues",
+        "source": "https://github.com/Kemypay/kemypay-laravel"
     },
     "authors": [
-        { "name": "Kemite Group, LLC", "email": "hi@kemypay.com", "homepage": "https://kemypay.com" }
+        {
+            "name": "Kemite Group, LLC",
+            "email": "hi@kemypay.com",
+            "homepage": "https://kemypay.com"
+        }
     ],
     "require": {
         "php": ">=8.2",
@@ -26,18 +43,10 @@
         "orchestra/testbench": "^9.0 || ^10.0",
         "phpunit/phpunit": "^10.5 || ^11.0"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../kemypay-php",
-            "options": {
-                "symlink": true,
-                "versions": { "kemypay/kemypay-php": "0.1.0" }
-            }
-        }
-    ],
     "autoload": {
-        "psr-4": { "KemyPay\\Laravel\\": "src/" }
+        "psr-4": {
+            "KemyPay\\Laravel\\": "src/"
+        }
     },
     "autoload-dev": {
         "psr-4": {
@@ -47,8 +56,12 @@
     },
     "extra": {
         "laravel": {
-            "providers": ["KemyPay\\Laravel\\KemyPayServiceProvider"],
-            "aliases": { "KemyPay": "KemyPay\\Laravel\\Facades\\KemyPay" }
+            "providers": [
+                "KemyPay\\Laravel\\KemyPayServiceProvider"
+            ],
+            "aliases": {
+                "KemyPay": "KemyPay\\Laravel\\Facades\\KemyPay"
+            }
         }
     },
     "scripts": {
